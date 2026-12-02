@@ -29,7 +29,7 @@ set(PASTURE_LLVM_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/third_party/llvm-projec
 set(PASTURE_LLVM_BINARY_DIR "${CMAKE_CURRENT_BINARY_DIR}/llvm-project")
 
 set(LLVM_ENABLE_PROJECTS mlir CACHE STRING "")
-set(LLVM_TARGETS_TO_BUILD AArch64 SPIRV CACHE STRING "")
+set(LLVM_TARGETS_TO_BUILD AArch64 AMDGPU NVPTX SPIRV CACHE STRING "")
 
 set(LLVM_INCLUDE_BENCHMARKS OFF CACHE BOOL "")
 set(LLVM_INCLUDE_EXAMPLES OFF CACHE BOOL "")
@@ -45,4 +45,16 @@ include_directories("${PASTURE_LLVM_BINARY_DIR}/tools/mlir/include")
 
 add_llvm_executable(test test.cpp)
 
-target_link_libraries(test PRIVATE LLVMSupport MLIRLLVMDialect MLIRIR MLIRPass MLIRSupport)
+target_link_libraries(test PRIVATE
+  LLVMAArch64CodeGen
+  LLVMAMDGPUCodeGen
+  LLVMNVPTXCodeGen
+  LLVMSPIRVCodeGen
+  LLVMSupport
+  MLIRIR
+  MLIRPass
+  MLIRLLVMToLLVMIRTranslation
+  MLIRToLLVMIRTranslationRegistration
+  MLIRTransforms
+  MLIRSupport
+)
