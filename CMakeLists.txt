@@ -51,6 +51,9 @@ target_link_libraries(test PRIVATE
   LLVMNVPTXCodeGen
   LLVMSPIRVCodeGen
   LLVMSupport
+  MLIRArithToLLVM
+  MLIRControlFlowToLLVM
+  MLIRSCFToControlFlow
   MLIRIR
   MLIRPass
   MLIRLLVMToLLVMIRTranslation
