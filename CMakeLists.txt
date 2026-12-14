@@ -1,5 +1,9 @@
 cmake_minimum_required(VERSION 3.31.0)
 
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE RelWithDebInfo)
+endif()
+
 # Default to using clang when no compiler is explicitly specified. 
 if(UNIX)
   if(NOT DEFINED CMAKE_C_COMPILER)
